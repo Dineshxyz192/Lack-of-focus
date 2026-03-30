@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Focus Level Assessment Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0d1b2a;
+    --dark:    #1b2a3b;
+    --mid:     #1e3a5f;
+    --accent:  #c9a84c;
+    --gold2:   #e8c97a;
+    --cream:   #f5f0e8;
+    --white:   #ffffff;
+    --muted:   #8a9ab0;
+    --sec-a:   #1565c0;
+    --sec-b:   #2e7d32;
+    --sec-c:   #6a1b9a;
+    --sec-d:   #b71c1c;
+    --radius:  12px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px 80px;
+    position: relative;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(30,58,95,0.6) 0%, transparent 70%),
+      var(--navy);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(201,168,76,0.04) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(201,168,76,0.04) 60px);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 50px;
+    margin-bottom: 32px;
+    background: rgba(201,168,76,0.07);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 16px;
+    max-width: 800px;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .meta-strip {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .meta-item .val {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .meta-item .lbl {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .meta-sep { width: 1px; background: rgba(255,255,255,0.1); align-self: stretch; }
+
+  .btn-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 16px 40px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-decoration: none;
+  }
+
+  .btn-start:hover {
+    background: var(--gold2);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.3);
+  }
+
+  .btn-start .arrow { font-size: 18px; transition: transform 0.2s; }
+  .btn-start:hover .arrow { transform: translateX(4px); }
+
+  /* ── SECTIONS OVERVIEW ────────────────────────────────────────── */
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    max-width: 880px;
+    width: 100%;
+    margin: 0 auto 0;
+    padding: 0 24px;
+  }
+
+  .overview-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    padding: 20px;
+    transition: all 0.2s;
+  }
+
+  .overview-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-2px); }
+
+  .ov-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-bottom: 12px;
+  }
+
+  .overview-card h3 { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .overview-card p  { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  /* ── PROGRESS BAR ─────────────────────────────────────────────── */
+  #progress-bar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,27,42,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 14px 24px;
+    display: none;
+  }
+
+  .prog-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .prog-label { font-size: 12px; color: var(--muted); white-space: nowrap; min-width: 90px; }
+  .prog-track { flex: 1; height: 4px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+  .prog-fill   { height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.4s ease; width: 0%; }
+  .prog-pct   { font-size: 12px; color: var(--accent); font-weight: 600; min-width: 36px; text-align: right; }
+
+  /* ── TEST AREA ────────────────────────────────────────────────── */
+  #test-area {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    display: none;
+  }
+
+  .section-block { margin-bottom: 56px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .sec-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .section-header p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .sec-count {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 4px 12px;
+    border-radius: 50px;
+    white-space: nowrap;
+  }
+
+  /* ── QUESTION CARD ────────────────────────────────────────────── */
+  .q-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .q-card.answered { border-color: rgba(201,168,76,0.25); background: rgba(201,168,76,0.04); }
+
+  .q-num {
+    font-size: 10px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .q-text {
+    font-size: 14.5px;
+    color: var(--white);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  /* Options */
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    cursor: pointer;
+    transition: all 0.18s;
+    background: transparent;
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+  }
+
+  .opt-label:hover { border-color: rgba(201,168,76,0.4); background: rgba(201,168,76,0.05); color: var(--white); }
+  .opt-label input { display: none; }
+
+  .opt-circle {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: all 0.18s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .opt-label input:checked ~ .opt-text { color: var(--white); }
+
+  .opt-label:has(input:checked) {
+    border-color: var(--accent);
+    background: rgba(201,168,76,0.1);
+    color: var(--white);
+  }
+
+  .opt-label:has(input:checked) .opt-circle {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .opt-label:has(input:checked) .opt-circle::after {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--navy);
+  }
+
+  /* Rating row */
+  .rating-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .rate-btn {
+    flex: 1;
+    min-width: 90px;
+    padding: 10px 8px;
+    border: 1.5px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.18s;
+    text-align: center;
+  }
+
+  .rate-btn:hover { border-color: rgba(201,168,76,0.5); color: var(--white); }
+  .rate-btn.selected { border-color: var(--accent); background: rgba(201,168,76,0.12); color: var(--accent); font-weight: 600; }
+
+  /* ── SUBMIT ────────────────────────────────────────────────────── */
+  .submit-wrap {
+    text-align: center;
+    padding: 40px 0 20px;
+    display: none;
+  }
+
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 18px 52px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .btn-submit:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 16px 48px rgba(201,168,76,0.3); }
+  .btn-submit:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* ── RESULTS ─────────────────────────────────────────────────── */
+  #results-area {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 24px 80px;
+    display: none;
+  }
+
+  .results-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .results-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .results-header p { color: var(--muted); font-size: 15px; }
+
+  .score-ring-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 48px;
+  }
+
+  .score-ring {
+    position: relative;
+    width: 180px; height: 180px;
+  }
+
+  .score-ring svg { transform: rotate(-90deg); }
+
+  .score-ring-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .score-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .score-denom { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .result-verdict {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .verdict-badge {
+    display: inline-block;
+    padding: 8px 28px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .verdict-text { font-size: 14px; color: var(--muted); max-width: 480px; margin: 0 auto; line-height: 1.6; }
+
+  /* Section breakdown */
+  .breakdown { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 40px; }
+
+  .breakdown-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+
+  .breakdown-card .sec-name { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .breakdown-card .sec-score { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; }
+  .breakdown-card .sec-max { font-size: 12px; color: var(--muted); }
+
+  .sec-bar-track { height: 4px; background: rgba(255,255,255,0.08); border-radius: 4px; margin-top: 12px; overflow: hidden; }
+  .sec-bar-fill { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+
+  .btn-retry {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 14px 36px;
+    border-radius: 50px;
+    border: 1.5px solid var(--accent);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 8px;
+  }
+
+  .btn-retry:hover { background: rgba(201,168,76,0.1); transform: translateY(-1px); }
+
+  /* ── FOOTER ──────────────────────────────────────────────────── */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+
+  /* ── ANIMATIONS ──────────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.5s ease forwards; }
+  .delay-1 { animation-delay: 0.1s; opacity: 0; }
+  .delay-2 { animation-delay: 0.2s; opacity: 0; }
+  .delay-3 { animation-delay: 0.3s; opacity: 0; }
+  .delay-4 { animation-delay: 0.4s; opacity: 0; }
+  .delay-5 { animation-delay: 0.5s; opacity: 0; }
+
+  @media (max-width: 600px) {
+    .meta-strip { gap: 20px; }
+    .meta-sep { display: none; }
+    .rating-row .rate-btn { min-width: 70px; }
+  }
+
+  /* ── DETAILS FORM ────────────────────────────────────────────── */
+  #details-screen {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px;
+    background:
+      radial-gradient(ellipse 70% 50% at 30% 20%, rgba(201,168,76,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 80%, rgba(30,58,95,0.5) 0%, transparent 70%),
+      var(--navy);
+    position: relative;
+  }
+
+  #details-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(201,168,76,0.03) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(201,168,76,0.03) 60px);
+    pointer-events: none;
+  }
+
+  .form-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    padding: 48px;
+    max-width: 580px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .form-card-header {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .form-card-header .form-icon {
+    width: 56px; height: 56px;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 16px;
+  }
+
+  .form-card-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .form-card-header p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-grid.full { grid-template-columns: 1fr; }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .field-group input,
+  .field-group select {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+  }
+
+  .field-group input::placeholder { color: rgba(255,255,255,0.25); }
+
+  .field-group input:focus,
+  .field-group select:focus {
+    border-color: rgba(201,168,76,0.6);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .field-group select option { background: #1b2a3b; color: var(--white); }
+
+  .field-group input.error { border-color: #ef5350; }
+
+  .err-msg {
+    font-size: 11px;
+    color: #ef5350;
+    margin-top: 2px;
+    display: none;
+  }
+
+  .form-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+    margin: 24px 0;
+  }
+
+  .form-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+
+  .btn-proceed {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 16px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: 'DM Sans', sans-serif;
+    margin-top: 28px;
+  }
+
+  .btn-proceed:hover {
+    background: var(--gold2);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.3);
+  }
+
+  .btn-back-link {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: color 0.2s;
+  }
+
+  .btn-back-link:hover { color: var(--white); }
+
+  /* participant summary in results */
+  .participant-summary {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .ps-item .ps-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .ps-item .ps-value { font-size: 14px; color: var(--white); font-weight: 500; }
+
+  @media (max-width: 520px) {
+    .form-card { padding: 28px 20px; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="hero">
+  <div class="badge fade-up">Continuous Assessment · Psychological Measurement</div>
+
+  <h1 class="fade-up delay-1">
+    Focus Level<br/><span>Assessment Test</span>
+  </h1>
+
+  <p class="fade-up delay-2">
+    A standardized instrument designed to measure an individual's level of
+    lack of focus across four core dimensions during examination conditions.
+  </p>
+
+  <div class="meta-strip fade-up delay-3">
+    <div class="meta-item"><span class="val">60</span><span class="lbl">Questions</span></div>
+    <div class="meta-sep"></div>
+    <div class="meta-item"><span class="val">4</span><span class="lbl">Sections</span></div>
+    <div class="meta-sep"></div>
+    <div class="meta-item"><span class="val">15</span><span class="lbl">Mins</span></div>
+    <div class="meta-sep"></div>
+    <div class="meta-item"><span class="val">60</span><span class="lbl">Max Score</span></div>
+  </div>
+
+  <button class="btn-start fade-up delay-4" onclick="showDetailsForm()">
+    Begin Assessment <span class="arrow">→</span>
+  </button>
+
+  <div class="overview fade-up delay-5" style="margin-top:48px;">
+    <div class="overview-card">
+      <div class="ov-dot" style="background:#1565c0;"></div>
+      <h3>Section A — Distraction</h3>
+      <p>Environmental, social and internal attention disruptions</p>
+    </div>
+    <div class="overview-card">
+      <div class="ov-dot" style="background:#2e7d32;"></div>
+      <h3>Section B — Time Management</h3>
+      <p>Planning, pacing and completion during examinations</p>
+    </div>
+    <div class="overview-card">
+      <div class="ov-dot" style="background:#6a1b9a;"></div>
+      <h3>Section C — Body Behaviour</h3>
+      <p>Posture, restlessness and physical focus indicators</p>
+    </div>
+    <div class="overview-card">
+      <div class="ov-dot" style="background:#b71c1c;"></div>
+      <h3>Section D — Phone & Social Media</h3>
+      <p>Digital device habits and their effect on focus</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════ DETAILS FORM ══════════════ -->
+<div id="details-screen" style="display:none;flex-direction:column;">
+  <div class="form-card fade-up">
+    <div class="form-card-header">
+      <div class="form-icon">📋</div>
+      <h2>Participant Details</h2>
+      <p>Please fill in your basic information before beginning the assessment.<br/>All fields marked with <span style="color:var(--accent)">*</span> are required.</p>
+    </div>
+
+    <div class="form-section-label">Personal Information</div>
+    <div class="form-grid">
+      <div class="field-group">
+        <label>Full Name *</label>
+        <input type="text" id="f-name" placeholder="e.g. Rahul Sharma"/>
+        <span class="err-msg" id="err-name">Please enter your full name.</span>
+      </div>
+      <div class="field-group">
+        <label>Age *</label>
+        <input type="number" id="f-age" placeholder="e.g. 18" min="10" max="40"/>
+        <span class="err-msg" id="err-age">Please enter a valid age (10–40).</span>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field-group">
+        <label>Gender *</label>
+        <select id="f-gender">
+          <option value="">— Select —</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+          <option>Prefer not to say</option>
+        </select>
+        <span class="err-msg" id="err-gender">Please select your gender.</span>
+      </div>
+      <div class="field-group">
+        <label>Roll Number</label>
+        <input type="text" id="f-roll" placeholder="e.g. 2024-B-045"/>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+    <div class="form-section-label">Academic Details</div>
+
+    <div class="form-grid">
+      <div class="field-group">
+        <label>Class / Year *</label>
+        <select id="f-class">
+          <option value="">— Select —</option>
+          <option>Class 9</option>
+          <option>Class 10</option>
+          <option>Class 11</option>
+          <option>Class 12</option>
+          <option>1st Year (UG)</option>
+          <option>2nd Year (UG)</option>
+          <option>3rd Year (UG)</option>
+          <option>Postgraduate</option>
+          <option>Other</option>
+        </select>
+        <span class="err-msg" id="err-class">Please select your class or year.</span>
+      </div>
+      <div class="field-group">
+        <label>Subject / Stream</label>
+        <input type="text" id="f-subject" placeholder="e.g. Science, B.Ed., Arts"/>
+      </div>
+    </div>
+
+    <div class="form-grid full">
+      <div class="field-group">
+        <label>Institution Name</label>
+        <input type="text" id="f-institution" placeholder="e.g. Government College, Sirohi"/>
+      </div>
+    </div>
+
+    <div class="form-divider"></div>
+    <div class="form-section-label">Contact (Optional)</div>
+
+    <div class="form-grid">
+      <div class="field-group">
+        <label>Mobile Number</label>
+        <input type="tel" id="f-mobile" placeholder="e.g. 9876543210" maxlength="10"/>
+      </div>
+      <div class="field-group">
+        <label>Email Address</label>
+        <input type="email" id="f-email" placeholder="e.g. name@email.com"/>
+      </div>
+    </div>
+
+    <button class="btn-proceed" onclick="proceedToTest()">
+      Proceed to Assessment →
+    </button>
+    <button class="btn-back-link" onclick="backToHero()">← Back to Home</button>
+  </div>
+</div>
+
+<!-- ══════════════ PROGRESS BAR ══════════════ -->
+<div id="progress-bar-wrap">
+  <div class="prog-inner">
+    <span class="prog-label" id="prog-label">Section A · Q1</span>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    <span class="prog-pct" id="prog-pct">0%</span>
+  </div>
+</div>
+
+<!-- ══════════════ TEST AREA ══════════════ -->
+<div id="test-area">
+  <!-- Sections injected by JS -->
+</div>
+
+<div class="submit-wrap" id="submit-wrap">
+  <button class="btn-submit" id="btn-submit" onclick="submitTest()">
+    Submit Assessment ✓
+  </button>
+  <p style="font-size:12px;color:var(--muted);margin-top:12px;">
+    Please ensure all questions are answered before submitting.
+  </p>
+</div>
+
+<!-- ══════════════ RESULTS ══════════════ -->
+<div id="results-area">
+  <div id="participant-summary-box" class="participant-summary" style="display:none;"></div>
+  <div class="results-header">
+    <h2>Your Results</h2>
+    <p>Focus Level Assessment · Complete Report</p>
+  </div>
+
+  <div class="score-ring-wrap">
+    <div class="score-ring">
+      <svg width="180" height="180" viewBox="0 0 180 180">
+        <circle cx="90" cy="90" r="74" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="12"/>
+        <circle cx="90" cy="90" r="74" fill="none" stroke="var(--accent)" stroke-width="12"
+                stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="465"
+                id="ring-circle" style="transition:stroke-dashoffset 1.2s ease;"/>
+      </svg>
+      <div class="score-ring-label">
+        <div class="score-big" id="res-score">0</div>
+        <div class="score-denom">out of 60</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-verdict" id="result-verdict"></div>
+
+  <div class="breakdown" id="breakdown"></div>
+
+  <div style="text-align:center;">
+    <button class="btn-retry" onclick="resetTest()">↺ Retake Assessment</button>
+  </div>
+</div>
+
+<footer>Focus Level Assessment Test &nbsp;·&nbsp; Continuous Assessment &nbsp;·&nbsp; Educational Psychology</footer>
+
+<script>
+// ════════════════════════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════════════════════════
+
+const SECTIONS = [
+  {
+    id: 'A', label: 'Distraction', icon: '🎯', color: '#1565c0',
+    desc: '15 questions on attention and focus disruptions',
+    questions: [
+      { text: 'Do you get distracted while writing answers during an examination?', type: 'yn' },
+      { text: 'What usually distracts you the most during writing?', type: 'mcq',
+        opts: ['Noise in the environment', 'Movements of other students', 'My own thoughts or worry', 'I rarely get distracted'] },
+      { text: 'Do you look around the examination hall while writing?', type: 'mcq',
+        opts: ['Very often', 'Occasionally', 'Rarely', 'Never'] },
+      { text: 'How often do you lose focus while writing your answers?', type: 'rating' },
+      { text: 'Does noise in the examination hall disturb your concentration?', type: 'rating' },
+      { text: 'Do you think mobile phones distract you during study or writing?', type: 'yn' },
+      { text: 'What do you do when you feel distracted while writing?', type: 'mcq',
+        opts: ['Stop writing and look around', 'Try to refocus immediately', 'Take a short break', 'I do not get distracted'] },
+      { text: 'Do you find it difficult to concentrate for a long time while writing?', type: 'yn' },
+      { text: 'Does stress or tension distract you while writing?', type: 'rating' },
+      { text: 'Do you get distracted by other students during examinations?', type: 'yn' },
+      { text: 'How does distraction affect your writing speed?', type: 'mcq',
+        opts: ['Slows me down significantly', 'Slows me a little', 'No effect on speed', 'I write faster when anxious'] },
+      { text: 'Do you make more mistakes when you are distracted?', type: 'yn' },
+      { text: 'Which habit causes the most distraction while writing?', type: 'mcq',
+        opts: ['Thinking about other subjects', 'Observing other students', 'Environmental sounds', 'Overthinking the question'] },
+      { text: 'Do you attempt to avoid distraction while writing?', type: 'yn' },
+      { text: 'Do you believe a quiet environment helps you focus better?', type: 'rating' },
+    ]
+  },
+  {
+    id: 'B', label: 'Time Management', icon: '⏱', color: '#2e7d32',
+    desc: '15 questions on planning and pacing during examinations',
+    questions: [
+      { text: 'Do you manage your time properly while writing answers in an examination?', type: 'rating' },
+      { text: 'How do you divide your time for each question in an examination?', type: 'mcq',
+        opts: ['I plan carefully before starting', 'I estimate time as I go', 'I write freely without planning', 'I never think about time distribution'] },
+      { text: 'Do you plan your answers before you begin writing?', type: 'yn' },
+      { text: 'What do you do if you are running out of time during an examination?', type: 'mcq',
+        opts: ['Write shorter answers as quickly as possible', 'Skip remaining questions', 'Panic and slow down further', 'I always complete the paper comfortably'] },
+      { text: 'Do you spend too much time on a single question?', type: 'rating' },
+      { text: 'How do you ensure you complete all questions within the time limit?', type: 'mcq',
+        opts: ['Set a time limit per question before starting', 'Check the clock at regular intervals', 'Write in point form to save time', 'I usually do not complete all questions'] },
+      { text: 'How often do you check the time while writing?', type: 'mcq',
+        opts: ['Every ten minutes', 'Once or twice during the exam', 'Rarely', 'Never'] },
+      { text: 'Do you feel that you need to improve your writing speed during examinations?', type: 'yn' },
+      { text: 'Do you leave sufficient time for revision after completing your answers?', type: 'yn' },
+      { text: 'What is the greatest challenge you face in managing time while writing?', type: 'mcq',
+        opts: ['Writing too slowly', 'Spending excessive time on one question', 'Not reading the question paper first', 'Distraction breaks my rhythm'] },
+      { text: 'How do you handle long-answer questions when time is limited?', type: 'mcq',
+        opts: ['Write key points only', 'Write complete answers regardless of time', 'Skip them entirely', 'Plan the answer outline before writing'] },
+      { text: 'Do you follow a regular practice schedule to improve your writing speed?', type: 'yn' },
+      { text: 'What strategy do you use most frequently to save time during an examination?', type: 'mcq',
+        opts: ['Using abbreviations and shortcuts', 'Writing outlines before answering', 'Skipping difficult questions', 'I have no specific strategy'] },
+      { text: 'Does time pressure negatively affect the quality of your written answers?', type: 'rating' },
+      { text: 'Do you believe better time management would improve your examination performance?', type: 'yn' },
+    ]
+  },
+  {
+    id: 'C', label: 'Body Behaviour', icon: '🧍', color: '#6a1b9a',
+    desc: '15 questions on posture and physical focus indicators',
+    questions: [
+      { text: 'How do you usually sit while writing your answers in an examination?', type: 'mcq',
+        opts: ['Upright with proper posture throughout', 'Slightly leaning forward over the paper', 'Slouching in the chair', 'My posture changes frequently'] },
+      { text: 'Do you maintain proper posture throughout the entire examination?', type: 'rating' },
+      { text: 'Do you move your body frequently while writing?', type: 'rating' },
+      { text: 'Do you feel physically restless while writing for a long period?', type: 'yn' },
+      { text: 'How does your body posture affect your writing quality?', type: 'mcq',
+        opts: ['Poor posture reduces my output significantly', 'It slightly affects neatness', 'It has no noticeable effect', 'Good posture helps me concentrate better'] },
+      { text: 'Do you lean excessively over your answer sheet while writing?', type: 'yn' },
+      { text: 'Do you feel physically tired during a lengthy writing examination?', type: 'rating' },
+      { text: 'Do you engage in unnecessary movements such as leg shaking or pen tapping?', type: 'yn' },
+      { text: 'How do you keep your body relaxed during a lengthy examination?', type: 'mcq',
+        opts: ['Take short mental pauses between questions', 'Stretch my fingers and hands occasionally', 'Adjust my sitting position at intervals', 'I am unable to relax during examinations'] },
+      { text: 'Does your sitting position have an effect on your level of concentration?', type: 'yn' },
+      { text: 'Do you stretch or take micro-breaks during long writing tasks?', type: 'yn' },
+      { text: 'How do you usually position your writing hand and arm?', type: 'mcq',
+        opts: ['Comfortably and in a relaxed manner', 'Tense, gripping the pen tightly', 'I shift position constantly', 'I never pay attention to my hand position'] },
+      { text: 'Do you feel physically uncomfortable while writing for extended periods?', type: 'rating' },
+      { text: 'Do you believe that good body posture improves overall writing performance?', type: 'yn' },
+      { text: 'Which of the following most negatively affects your body behaviour during writing?', type: 'mcq',
+        opts: ['Continuous slouching', 'Fidgeting and persistent restlessness', 'Gripping the pen with excessive pressure', 'Frequently changing sitting position'] },
+    ]
+  },
+  {
+    id: 'D', label: 'Phone & Social Media', icon: '📱', color: '#b71c1c',
+    desc: '15 questions on digital device habits and academic focus',
+    questions: [
+      { text: 'How often do you use your mobile phone during study time?', type: 'mcq',
+        opts: ['Very frequently — every few minutes', 'Occasionally — roughly every hour', 'Rarely', 'Never during study time'] },
+      { text: 'Do you use social media while writing or studying?', type: 'yn' },
+      { text: 'Which category of application do you use the most on your phone?', type: 'mcq',
+        opts: ['Social media — Instagram, Snapchat, etc.', 'Video platforms — YouTube, TikTok, etc.', 'Messaging applications — WhatsApp, etc.', 'I do not use social media'] },
+      { text: 'How does mobile phone usage affect your concentration while studying or writing?', type: 'mcq',
+        opts: ['It greatly reduces my ability to concentrate', 'It reduces my concentration slightly', 'It has no effect — I switch off during study', 'I do not use my phone while studying'] },
+      { text: 'Do you get distracted by notifications on your phone while studying?', type: 'rating' },
+      { text: 'How many hours do you spend on social media on a daily basis?', type: 'mcq',
+        opts: ['Less than one hour', 'One to two hours', 'Two to four hours', 'More than four hours'] },
+      { text: 'Do you believe that social media usage negatively affects your academic performance?', type: 'yn' },
+      { text: 'What do you typically do on your phone during study breaks?', type: 'mcq',
+        opts: ['Scroll through social media feeds', 'Watch videos', 'Message friends', 'I avoid using my phone during study breaks'] },
+      { text: 'Do you check your phone frequently while revising or writing notes?', type: 'rating' },
+      { text: 'Do you think phone usage should be restricted during study hours?', type: 'yn' },
+      { text: 'Do you feel that you are dependent on or addicted to checking social media?', type: 'yn' },
+      { text: 'How does excessive phone usage affect your sleep and next day\'s focus?', type: 'mcq',
+        opts: ['It severely disrupts my sleep and concentration', 'It slightly affects my energy levels', 'It has no effect on my sleep', 'I manage my screen time responsibly'] },
+      { text: 'Do you use your mobile phone for educational purposes during study time?', type: 'yn' },
+      { text: 'What measures do you take to prevent phone-related distraction during study?', type: 'mcq',
+        opts: ['Enable silent or Do Not Disturb mode', 'Keep the phone in a separate room', 'Temporarily uninstall social media applications', 'I take no specific measures'] },
+      { text: 'Do you believe restricting social media would significantly improve your exam focus?', type: 'yn' },
+    ]
+  }
+];
+
+// Answers store: { 'A-0': value, 'A-1': value, ... }
+const answers = {};
+let totalQ = 0;
+let participant = {};
+SECTIONS.forEach(s => totalQ += s.questions.length);
+
+// ════════════════════════════════════════════════════════════════
+// DETAILS FORM
+// ════════════════════════════════════════════════════════════════
+
+function showDetailsForm() {
+  document.getElementById('hero').style.display = 'none';
+  const ds = document.getElementById('details-screen');
+  ds.style.display = 'flex';
+  ds.style.flexDirection = 'column';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function backToHero() {
+  document.getElementById('details-screen').style.display = 'none';
+  const hero = document.getElementById('hero');
+  hero.style.display = 'flex';
+  hero.style.flexDirection = 'column';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function proceedToTest() {
+  let valid = true;
+
+  const name = document.getElementById('f-name').value.trim();
+  const age  = parseInt(document.getElementById('f-age').value);
+  const gender = document.getElementById('f-gender').value;
+  const cls  = document.getElementById('f-class').value;
+
+  // Validate
+  if (!name) {
+    document.getElementById('f-name').classList.add('error');
+    document.getElementById('err-name').style.display = 'block';
+    valid = false;
+  } else {
+    document.getElementById('f-name').classList.remove('error');
+    document.getElementById('err-name').style.display = 'none';
+  }
+
+  if (!age || age < 10 || age > 40) {
+    document.getElementById('f-age').classList.add('error');
+    document.getElementById('err-age').style.display = 'block';
+    valid = false;
+  } else {
+    document.getElementById('f-age').classList.remove('error');
+    document.getElementById('err-age').style.display = 'none';
+  }
+
+  if (!gender) {
+    document.getElementById('f-gender').classList.add('error');
+    document.getElementById('err-gender').style.display = 'block';
+    valid = false;
+  } else {
+    document.getElementById('f-gender').classList.remove('error');
+    document.getElementById('err-gender').style.display = 'none';
+  }
+
+  if (!cls) {
+    document.getElementById('f-class').classList.add('error');
+    document.getElementById('err-class').style.display = 'block';
+    valid = false;
+  } else {
+    document.getElementById('f-class').classList.remove('error');
+    document.getElementById('err-class').style.display = 'none';
+  }
+
+  if (!valid) return;
+
+  // Save participant data
+  participant = {
+    name, age, gender, cls,
+    roll:        document.getElementById('f-roll').value.trim() || '—',
+    subject:     document.getElementById('f-subject').value.trim() || '—',
+    institution: document.getElementById('f-institution').value.trim() || '—',
+    mobile:      document.getElementById('f-mobile').value.trim() || '—',
+    email:       document.getElementById('f-email').value.trim() || '—',
+    date:        new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }),
+  };
+
+  startTest();
+}
+
+// ════════════════════════════════════════════════════════════════
+// BUILD UI
+// ════════════════════════════════════════════════════════════════
+
+function startTest() {
+  document.getElementById('details-screen').style.display = 'none';
+  document.getElementById('progress-bar-wrap').style.display = 'block';
+  document.getElementById('test-area').style.display = 'block';
+  document.getElementById('submit-wrap').style.display = 'block';
+  buildTest();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function buildTest() {
+  const area = document.getElementById('test-area');
+  area.innerHTML = '';
+
+  SECTIONS.forEach(sec => {
+    const block = document.createElement('div');
+    block.className = 'section-block';
+    block.id = `sec-${sec.id}`;
+
+    block.innerHTML = `
+      <div class="section-header">
+        <div class="sec-icon" style="background:${sec.color}22;color:${sec.color};font-size:20px;">${sec.icon}</div>
+        <div>
+          <h2>Section ${sec.id}: ${sec.label}</h2>
+          <p>${sec.desc}</p>
+        </div>
+        <span class="sec-count">15 questions</span>
+      </div>
+    `;
+
+    sec.questions.forEach((q, qi) => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = `card-${sec.id}-${qi}`;
+
+      let optionsHTML = '';
+
+      if (q.type === 'yn') {
+        optionsHTML = `
+          <div class="opts">
+            ${['Yes','No'].map(o => `
+              <label class="opt-label">
+                <input type="radio" name="q-${sec.id}-${qi}" value="${o}" onchange="recordAnswer('${sec.id}',${qi},this.value,'${card.id}')"/>
+                <span class="opt-circle"></span>
+                <span class="opt-text">${o}</span>
+              </label>`).join('')}
+          </div>`;
+      } else if (q.type === 'mcq') {
+        optionsHTML = `
+          <div class="opts">
+            ${q.opts.map((o,oi) => `
+              <label class="opt-label">
+                <input type="radio" name="q-${sec.id}-${qi}" value="${o}" onchange="recordAnswer('${sec.id}',${qi},this.value,'${card.id}')"/>
+                <span class="opt-circle"></span>
+                <span class="opt-text"><b>${String.fromCharCode(97+oi)})</b> ${o}</span>
+              </label>`).join('')}
+          </div>`;
+      } else if (q.type === 'rating') {
+        optionsHTML = `
+          <div class="rating-row">
+            ${['Always','Sometimes','Never'].map(o => `
+              <button class="rate-btn" onclick="rateAnswer('${sec.id}',${qi},this,'${card.id}')">${o}</button>`).join('')}
+          </div>`;
+      }
+
+      card.innerHTML = `
+        <div class="q-num">Section ${sec.id} · Question ${qi+1} of 15</div>
+        <div class="q-text">${q.text}</div>
+        ${optionsHTML}
+      `;
+
+      block.appendChild(card);
+    });
+
+    area.appendChild(block);
+  });
+
+  updateProgress();
+}
+
+function recordAnswer(secId, qi, val, cardId) {
+  answers[`${secId}-${qi}`] = val;
+  document.getElementById(cardId).classList.add('answered');
+  updateProgress();
+}
+
+function rateAnswer(secId, qi, btn, cardId) {
+  // Deselect siblings
+  btn.parentElement.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[`${secId}-${qi}`] = btn.textContent;
+  document.getElementById(cardId).classList.add('answered');
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = Object.keys(answers).length;
+  const pct = Math.round((answered / totalQ) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+
+  // Find current section
+  let secLabel = 'Section A';
+  let cumulative = 0;
+  for (const sec of SECTIONS) {
+    const count = Object.keys(answers).filter(k => k.startsWith(sec.id + '-')).length;
+    cumulative += count;
+    if (count < sec.questions.length) { secLabel = `Section ${sec.id} · ${sec.label}`; break; }
+    if (sec.id === 'D') secLabel = 'Section D · Complete';
+  }
+  document.getElementById('prog-label').textContent = secLabel;
+
+  const submitBtn = document.getElementById('btn-submit');
+  submitBtn.disabled = answered < totalQ;
+}
+
+// ════════════════════════════════════════════════════════════════
+// SCORING
+// ════════════════════════════════════════════════════════════════
+
+// For simplicity: each answered question counts toward a focus score
+// "Distraction-indicating" answers = 1 mark, positive = 0
+// We score by section raw answered count as proxy for this demo
+
+function calcScore() {
+  const secScores = {};
+  SECTIONS.forEach(sec => {
+    let score = 0;
+    sec.questions.forEach((q, qi) => {
+      const ans = answers[`${sec.id}-${qi}`];
+      if (!ans) return;
+
+      if (q.type === 'yn') {
+        // Positive answer (better focus) = No for most distraction Qs
+        // Simple heuristic: "Yes" to distraction/problem Qs = 1 mark
+        score += (ans === 'Yes') ? 1 : 0;
+      } else if (q.type === 'rating') {
+        if (ans === 'Always') score += 1;
+        else if (ans === 'Sometimes') score += 0.5;
+        else score += 0;
+      } else if (q.type === 'mcq') {
+        // First option is usually the most problematic
+        const idx = q.opts.indexOf(ans);
+        if (idx === 0) score += 1;
+        else if (idx === 1) score += 0.5;
+        else score += 0;
+      }
+    });
+    secScores[sec.id] = Math.round(score);
+  });
+  return secScores;
+}
+
+function getVerdict(total) {
+  if (total <= 15) return {
+    label: 'Excellent Focus',
+    color: '#2e7d32',
+    bg: 'rgba(46,125,50,0.15)',
+    text: 'You demonstrate a very high level of self-regulation and concentration. No immediate intervention is required. Keep maintaining your healthy study habits.'
+  };
+  if (total <= 30) return {
+    label: 'Good Focus',
+    color: '#1565c0',
+    bg: 'rgba(21,101,192,0.15)',
+    text: 'You exhibit manageable levels of distraction. Minor guidance may be beneficial in specific areas identified through your section-wise scores.'
+  };
+  if (total <= 45) return {
+    label: 'Moderate Lack of Focus',
+    color: '#e65100',
+    bg: 'rgba(230,81,0,0.15)',
+    text: 'You show noticeable difficulties with concentration during examinations. Targeted academic counselling and study-skill support are recommended.'
+  };
+  return {
+    label: 'High Lack of Focus',
+    color: '#b71c1c',
+    bg: 'rgba(183,28,28,0.15)',
+    text: 'You demonstrate significant and consistent difficulty focusing during examinations. Structured intervention by a qualified educator or counsellor is strongly advised.'
+  };
+}
+
+// ════════════════════════════════════════════════════════════════
+// SUBMIT
+// ════════════════════════════════════════════════════════════════
+
+function submitTest() {
+  const secScores = calcScore();
+  const total = Object.values(secScores).reduce((a,b)=>a+b, 0);
+
+  // Hide test
+  document.getElementById('test-area').style.display = 'none';
+  document.getElementById('submit-wrap').style.display = 'none';
+  document.getElementById('progress-bar-wrap').style.display = 'none';
+
+  // Show results
+  const resArea = document.getElementById('results-area');
+  resArea.style.display = 'block';
+
+  // Participant summary
+  const psBox = document.getElementById('participant-summary-box');
+  psBox.style.display = 'grid';
+  const fields = [
+    { label: 'Name',        value: participant.name || '—' },
+    { label: 'Age',         value: participant.age ? participant.age + ' years' : '—' },
+    { label: 'Gender',      value: participant.gender || '—' },
+    { label: 'Class / Year',value: participant.cls || '—' },
+    { label: 'Roll No.',    value: participant.roll || '—' },
+    { label: 'Institution', value: participant.institution || '—' },
+    { label: 'Date',        value: participant.date || '—' },
+  ];
+  psBox.innerHTML = fields.map(f => `
+    <div class="ps-item">
+      <div class="ps-label">${f.label}</div>
+      <div class="ps-value">${f.value}</div>
+    </div>`).join('');
+
+  // Ring animation
+  setTimeout(() => {
+    const circle = document.getElementById('ring-circle');
+    const circumference = 465;
+    const offset = circumference - (total / 60) * circumference;
+    circle.style.strokeDashoffset = offset;
+
+    const verdict = getVerdict(total);
+    const ringColor = verdict.color;
+    circle.style.stroke = ringColor;
+  }, 200);
+
+  document.getElementById('res-score').textContent = total;
+
+  // Verdict
+  const verdict = getVerdict(total);
+  document.getElementById('result-verdict').innerHTML = `
+    <div class="verdict-badge" style="background:${verdict.bg};color:${verdict.color};">${verdict.label}</div>
+    <p class="verdict-text">${verdict.text}</p>
+  `;
+
+  // Breakdown
+  const bk = document.getElementById('breakdown');
+  bk.innerHTML = '';
+  SECTIONS.forEach(sec => {
+    const s = secScores[sec.id];
+    const pct = Math.round((s / 15) * 100);
+    const card = document.createElement('div');
+    card.className = 'breakdown-card';
+    card.innerHTML = `
+      <div class="sec-name">${sec.icon} Section ${sec.id} — ${sec.label}</div>
+      <div class="sec-score" style="color:${sec.color};">${s}</div>
+      <div class="sec-max">out of 15</div>
+      <div class="sec-bar-track">
+        <div class="sec-bar-fill" style="background:${sec.color};width:0%;" id="bar-${sec.id}"></div>
+      </div>
+    `;
+    bk.appendChild(card);
+  });
+
+  setTimeout(() => {
+    SECTIONS.forEach(sec => {
+      const s = secScores[sec.id];
+      document.getElementById(`bar-${sec.id}`).style.width = Math.round((s/15)*100) + '%';
+    });
+  }, 400);
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetTest() {
+  for (const k in answers) delete answers[k];
+  participant = {};
+
+  document.getElementById('results-area').style.display = 'none';
+  document.getElementById('participant-summary-box').style.display = 'none';
+
+  // Reset form fields
+  ['f-name','f-age','f-roll','f-subject','f-institution','f-mobile','f-email'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.classList.remove('error'); }
+  });
+  ['f-gender','f-class'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.classList.remove('error'); }
+  });
+  ['err-name','err-age','err-gender','err-class'].forEach(id => {
+    document.getElementById(id).style.display = 'none';
+  });
+
+  const hero = document.getElementById('hero');
+  hero.style.display = 'flex';
+  hero.style.flexDirection = 'column';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
